@@ -1,0 +1,15 @@
+[project]
+name = "sajawal-hostelflow"
+version = "1.0.0"
+description = "Sajawal HostelFlow — hostel management system (Python + Flet + SQLite)"
+authors = [{name = "Sajawal", email = "sajjokhan503@gmail.com"}]
+requires-python = ">=3.10"
+dependencies = [
+    "flet==1.1.4",
+    "reportlab>=4.0",
+    "python-dotenv>=1.0",
+]
+
+[tool.flet]
+# Flet build configuration (flet build apk)
+# The app entry point is main.py at the project root.

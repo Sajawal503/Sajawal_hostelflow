@@ -1,0 +1,6 @@
+# Sajawal HostelFlow — Python dependencies
+# Install:  python -m venv .venv && .venv/bin/pip install -r requirements.txt
+flet==1.1.4
+reportlab>=4.0
+python-dotenv>=1.0
+pytest>=8.0

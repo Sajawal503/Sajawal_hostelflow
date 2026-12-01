@@ -1,0 +1,32 @@
+name: Build HostelFlow APK
+on:
+  workflow_dispatch:
+
+env:
+  UV_PYTHON: "3.12"
+  PYTHONUTF8: "1"
+  FLET_CLI_NO_RICH_OUTPUT: "1"
+
+jobs:
+  build-apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Build APK
+        shell: bash
+        run: |
+          uv run flet build apk --yes --verbose
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v5.0.0
+        with:
+          name: hostelflow-apk
+          path: build/apk
+          if-no-files-found: error
+          retention-days: 30

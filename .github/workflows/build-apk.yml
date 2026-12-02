@@ -1,0 +1,48 @@
+name: Build HostelFlow APK
+on:
+  workflow_dispatch:
+
+env:
+  UV_PYTHON: "3.12"
+  PYTHONUTF8: "1"
+  FLET_CLI_NO_RICH_OUTPUT: "1"
+
+jobs:
+  build-apk:
+    name: Build APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Move project files to root (if nested in a folder)
+        run: |
+          if [ ! -f pyproject.toml ]; then
+            for d in */; do
+              if [ -f "$d/pyproject.toml" ]; then
+                echo "Moving project from $d to root"
+                shopt -s dotglob
+                mv "$d"* .
+                rmdir "$d"
+                break
+              fi
+            done
+          fi
+          ls -la
+
+      - name: Build app
+        id: build
+        uses: flet-dev/flet-build-action@v1
+        with:
+          target: apk
+          runner-python-version: "3.12"
+          bundled-python-version: "3.12"
+          build-number: ${{ github.run_number }}
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v5.0.0
+        with:
+          name: hostelflow-apk
+          path: ${{ steps.build.outputs.archive-path }}
+          if-no-files-found: error
+          retention-days: 30
